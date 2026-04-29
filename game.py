@@ -4,7 +4,8 @@ import math
 import settings
 from sprites import (
     Player, Guard, Camera, Key, Door, Exit, 
-    HidingSpot, Wall, Floor
+    HidingSpot, HidingCabinet, HidingPlant, HidingCrate, HidingTable,
+    Wall, Floor
 )
 
 class Game:
@@ -59,11 +60,11 @@ class Game:
                     self.walls.add(wall)
                     self.all_sprites.add(wall)
                 
-                elif tile_type == 2:  # 躲藏区域
+                elif tile_type == 2:  # 躲藏区域 - 柜子
                     floor = Floor(x, y)
                     self.floors.add(floor)
                     
-                    hiding_spot = HidingSpot(x, y)
+                    hiding_spot = HidingCabinet(x, y)
                     self.hiding_spots.add(hiding_spot)
                     self.all_sprites.add(hiding_spot)
                 
@@ -109,6 +110,42 @@ class Game:
                 elif tile_type == 8:  # 摄像头位置
                     floor = Floor(x, y)
                     self.floors.add(floor)
+                
+                elif tile_type == 9:  # 躲藏区域 - 植物
+                    floor = Floor(x, y)
+                    self.floors.add(floor)
+                    
+                    hiding_spot = HidingPlant(x, y)
+                    self.hiding_spots.add(hiding_spot)
+                    self.all_sprites.add(hiding_spot)
+                
+                elif tile_type == 10:  # 躲藏区域 - 木箱
+                    floor = Floor(x, y)
+                    self.floors.add(floor)
+                    
+                    hiding_spot = HidingCrate(x, y)
+                    self.hiding_spots.add(hiding_spot)
+                    self.all_sprites.add(hiding_spot)
+                
+                elif tile_type == 11:  # 躲藏区域 - 桌子
+                    floor = Floor(x, y)
+                    self.floors.add(floor)
+                    
+                    hiding_spot = HidingTable(x, y)
+                    self.hiding_spots.add(hiding_spot)
+                    self.all_sprites.add(hiding_spot)
+                
+                elif tile_type == 12:  # 办公室地板
+                    floor = Floor(x, y)
+                    floor.image = settings.FLOOR_OFFICE_IMAGE
+                    self.floors.add(floor)
+                    self.all_sprites.add(floor)
+                
+                elif tile_type == 13:  # 走廊地板
+                    floor = Floor(x, y)
+                    floor.image = settings.FLOOR_HALL_IMAGE
+                    self.floors.add(floor)
+                    self.all_sprites.add(floor)
         
         # 创建守卫（根据巡逻路径）
         for patrol in settings.LEVEL_1_GUARD_PATROLS:

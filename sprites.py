@@ -21,12 +21,34 @@ class Floor(Tile):
         super().__init__(x, y, settings.FLOOR_IMAGE)
 
 class HidingSpot(pygame.sprite.Sprite):
-    """躲藏区域类"""
-    def __init__(self, x, y):
+    """躲藏区域基类"""
+    def __init__(self, x, y, image=None):
         super().__init__()
-        self.image = settings.HIDING_SPOT_IMAGE
+        if image is None:
+            image = settings.HIDING_SPOT_IMAGE
+        self.image = image
         self.rect = self.image.get_rect(topleft=(x, y))
-        self.can_hide = True  # 玩家可以躲在这里
+        self.can_hide = True
+
+class HidingCabinet(HidingSpot):
+    """柜子躲藏点"""
+    def __init__(self, x, y):
+        super().__init__(x, y, settings.HIDING_SPOT_IMAGE)
+
+class HidingPlant(HidingSpot):
+    """植物躲藏点"""
+    def __init__(self, x, y):
+        super().__init__(x, y, settings.HIDING_PLANT_IMAGE)
+
+class HidingCrate(HidingSpot):
+    """木箱躲藏点"""
+    def __init__(self, x, y):
+        super().__init__(x, y, settings.HIDING_CRATE_IMAGE)
+
+class HidingTable(HidingSpot):
+    """桌子躲藏点"""
+    def __init__(self, x, y):
+        super().__init__(x, y, settings.HIDING_TABLE_IMAGE)
 
 class Door(pygame.sprite.Sprite):
     """门类"""
