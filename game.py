@@ -366,9 +366,9 @@ class Game:
     def _draw_ui(self):
         """绘制UI元素"""
         if self.font is None:
-            self.font = pygame.font.SysFont("arial", 24, bold=True)
+            self.font = settings.get_chinese_font(24, bold=True)
         if self.small_font is None:
-            self.small_font = pygame.font.SysFont("arial", 18)
+            self.small_font = settings.get_chinese_font(18)
         
         # 警戒值条
         max_alert = settings.GUARD_ALERT_MAX * (len(self.guards) + len(self.cameras))

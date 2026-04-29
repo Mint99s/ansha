@@ -169,6 +169,42 @@ EXIT_IMAGE = None
 ALERT_ICON = None
 ATTACK_ICON = None
 
+# 中文字体列表（按优先级排序）
+# Windows系统常用中文字体
+CHINESE_FONTS = [
+    "Microsoft YaHei",      # 微软雅黑（推荐）
+    "SimHei",                # 黑体
+    "SimSun",                # 宋体
+    "KaiTi",                 # 楷体
+    "FangSong",              # 仿宋
+    "NSimSun",               # 新宋体
+    "MingLiU",               # 细明体
+    "PMingLiU",              # 新细明体
+    "Arial Unicode MS",      # Arial Unicode（备用）
+]
+
+def get_chinese_font(size, bold=False):
+    """获取支持中文的字体
+    
+    尝试按优先级加载中文字体，如果都失败则返回默认字体
+    """
+    for font_name in CHINESE_FONTS:
+        try:
+            font = pygame.font.SysFont(font_name, size, bold=bold)
+            # 测试是否能渲染中文
+            test_surface = font.render("测试", True, (255, 255, 255))
+            # 如果能成功渲染，返回这个字体
+            return font
+        except:
+            continue
+    
+    # 如果所有中文字体都失败，尝试使用默认字体
+    try:
+        return pygame.font.SysFont("arial", size, bold=bold)
+    except:
+        # 最后尝试使用 pygame 默认字体
+        return pygame.font.Font(None, size)
+
 def load_all_images():
     """加载所有游戏图片"""
     global PLAYER_IMAGE, GUARD_IMAGE, GUARD_STUNNED_IMAGE, CAMERA_IMAGE, KEY_IMAGE
